@@ -25,9 +25,6 @@ jobs:
         run: npm install --ignore-scripts --no-save pdf-lib@1.17.1 pdfjs-dist@5.6.205 tesseract.js@7.0.0 tesseract.js-core@7.0.0
       - name: Reassemble application
         run: python ci_build.py
-      - name: Download public blank official forms
-        continue-on-error: true
-        run: python app/Formulare-Offline.py --download --target app
       - name: Test real Windows browser
         continue-on-error: true
         run: python app/Windows-Test.py --require-browser

@@ -1,1 +1,1 @@
-V28 second Windows test: UTF8 and diagnostic output.
+V28 third Windows smoke test: verified Python syntax and login diagnostics.
