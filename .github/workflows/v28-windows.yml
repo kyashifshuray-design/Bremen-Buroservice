@@ -1,0 +1,35 @@
+name: V28 Windows and offline forms
+on:
+  push:
+    branches: [v28-test]
+    paths: ['ci-ready.txt']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reassemble application
+        run: python ci_build.py
+      - name: Test real Windows browser
+        run: python app/Windows-Test.py --require-browser
+      - name: Download public blank official forms
+        run: python app/Formulare-Offline.py --download --target app
+      - name: Package application
+        run: python ci_package.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Bremen-Buroservice-V28-Windows
+          path: |
+            app/Windows-Testbericht.json
+            app/Formulare-Downloadbericht.json
+            dist/*.zip
+          if-no-files-found: warn
+          retention-days: 7
