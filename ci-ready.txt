@@ -1,1 +1,1 @@
-V28 external Windows and official PDF build; synthetic data only.
+V28 second Windows test: UTF8 and diagnostic output.
