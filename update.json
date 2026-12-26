@@ -1,0 +1,5 @@
+{
+  "version": 27,
+  "status": "current-release",
+  "notes": "V27. Future packages require the locally trusted owner release signature."
+}
